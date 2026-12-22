@@ -8,9 +8,36 @@ on:
 permissions: {}
 
 jobs:
+  validate:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      tag: ${{ steps.validate.outputs.tag }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - id: validate
+        uses: HighBridgeDragon/skills-shared/actions/validate-skill@v2.0.0
+        with:
+          skill-dir: jp-diet-minutes
+
+  # main への push の時だけ、未公開の版なら Release を作る
   release:
-    uses: HighBridgeDragon/jp-skills-shared/.github/workflows/reusable-release.yml@v1
+    needs: validate
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
     permissions:
       contents: write
-    with:
-      skill-dir: jp-diet-minutes
+    concurrency:
+      group: skill-release
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: HighBridgeDragon/skills-shared/actions/release-skill@v2.0.0
+        with:
+          skill-dir: jp-diet-minutes
+          tag: ${{ needs.validate.outputs.tag }}
