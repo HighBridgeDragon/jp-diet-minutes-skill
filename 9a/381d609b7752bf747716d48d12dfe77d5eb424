@@ -1,0 +1,25 @@
+jp-diet-minutes/references/api-reference.md
+  s_86509c6aa7e9eb::t_351df139855a1a 23,35,80,92,190
+jp-diet-minutes/references/parameters.md
+  s_86509c6aa7e9eb::t_01f93c151e65bb 29,38,46,49-50,56,69,76,83-84,95,108,123,207,218
+jp-diet-minutes/references/response-format.md
+  s_86509c6aa7e9eb::t_8522ea61ebc0ef 27,30,48,51-54,57-58,84-87,89-96,100,103-104,107,283,286,294
+jp-diet-minutes/scripts/README.md
+  s_86509c6aa7e9eb::t_a8db9f213992d7 46
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "9a381d609b7752bf747716d48d12dfe77d5eb424",
+  "prompts": {},
+  "sessions": {
+    "s_86509c6aa7e9eb": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "3383d860-a187-49fc-9290-40b300422f7e",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Ryo Takahashi <38057616+HighBridgeDragon@users.noreply.github.com>"
+    }
+  }
+}
