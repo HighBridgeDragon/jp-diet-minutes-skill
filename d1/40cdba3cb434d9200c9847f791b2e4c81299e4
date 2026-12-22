@@ -1,0 +1,23 @@
+.markdownlint.json
+  s_86509c6aa7e9eb::t_63bc0cc52858c6 4-6
+.github/dependabot.yml
+  s_86509c6aa7e9eb::t_e8359d1f9e7bad 10-12
+.github/workflows/verify-lockfile.yml
+  s_86509c6aa7e9eb::t_987debcd1ba799 1-23
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "d140cdba3cb434d9200c9847f791b2e4c81299e4",
+  "prompts": {},
+  "sessions": {
+    "s_86509c6aa7e9eb": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "3383d860-a187-49fc-9290-40b300422f7e",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Ryo Takahashi <38057616+HighBridgeDragon@users.noreply.github.com>"
+    }
+  }
+}
