@@ -43,7 +43,7 @@ bash scripts/search-by-speaker.sh <speaker_name> [from] [until] [limit] --sort <
 ```
 
 | 引数 | 必須 | 既定値 | 説明 |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `speaker_name` | ✅ | — | 議員名（部分一致 OR、半角スペース区切りで複数指定可） |
 | `from` | | （指定なし） | 開会日付の下限 `YYYY-MM-DD` |
 | `until` | | （指定なし） | 開会日付の上限 `YYYY-MM-DD` |

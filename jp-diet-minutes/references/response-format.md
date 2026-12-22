@@ -24,10 +24,10 @@ txt ページ（`https://kokkai.ndl.go.jp/txt/<issueID>/<speechOrder>`）は SPA
 全エンドポイントのレスポンス直下に出現する。
 
 | 要素 | 型 | 出現条件 | 意味 |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `numberOfRecords` | 整数 | 常に | 検索条件に該当する総件数 |
 | `numberOfReturn` | 整数 | 常に | 今回のレスポンスで返された件数 |
-| `startRecord` | 整数 | 常に | 返却された範囲の開始位置（1 始まり）|
+| `startRecord` | 整数 | 常に | 返却された範囲の開始位置（1 始まり） |
 | `nextRecordPosition` | 整数 / `null` | 常に（値は条件付き） | 次リクエストの `startRecord` に渡す値。**最終ページでは `null`**（XML では要素自体が欠落する場合あり） |
 | `meetingRecord[]` | 配列 | `meeting_list`, `meeting` で常に（ヒット 0 件時は欠落） | 会議単位の結果配列 |
 | `speechRecord[]` | 配列 | `speech` で常に（ヒット 0 件時は欠落） | 発言単位の結果配列 |
@@ -45,17 +45,17 @@ txt ページ（`https://kokkai.ndl.go.jp/txt/<issueID>/<speechOrder>`）は SPA
 会議単位の情報を表す。`meeting_list` / `meeting` エンドポイントで返される。
 
 | フィールド | 型 | 出現条件 | 意味 |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `issueID` | 文字列（21 桁英数字） | 常に | 会議録一意 ID。`speechID` のプレフィックスにもなる |
 | `imageKind` | 文字列 | 常に | 区分: `会議録` / `目次` / `索引` / `附録` / `追録` |
-| `searchObject` | 整数 | 常に | 内部識別用の番号（通常 `0`）|
-| `session` | 整数 | 常に | 国会回次（例: `214`）|
-| `nameOfHouse` | 文字列 | 常に | `衆議院` / `参議院` / `両院`（両院協議会の会議録もこの値で返る）|
-| `nameOfMeeting` | 文字列 | 常に | 会議名（例: `本会議`, `予算委員会`）|
+| `searchObject` | 整数 | 常に | 内部識別用の番号（通常 `0`） |
+| `session` | 整数 | 常に | 国会回次（例: `214`） |
+| `nameOfHouse` | 文字列 | 常に | `衆議院` / `参議院` / `両院`（両院協議会の会議録もこの値で返る） |
+| `nameOfMeeting` | 文字列 | 常に | 会議名（例: `本会議`, `予算委員会`） |
 | `issue` | 文字列 | 常に | 号数（例: `第1号`）。目次・索引・附録・追録は号数 `0` |
 | `date` | 文字列 `YYYY-MM-DD` | 常に | 開催日 |
-| `closing` | `true` / `null` | 常に | 閉会中フラグ。**`false` ではなく `null` が返る**（API の仕様上の特徴。値の評価時は `=== true` で判定推奨）|
-| `speechRecord[]` | 配列 | 常に | 発言の配列。エンドポイントにより内容粒度が異なる（後述）|
+| `closing` | `true` / `null` | 常に | 閉会中フラグ。**`false` ではなく `null` が返る**（API の仕様上の特徴。値の評価時は `=== true` で判定推奨） |
+| `speechRecord[]` | 配列 | 常に | 発言の配列。エンドポイントにより内容粒度が異なる（後述） |
 | `meetingURL` | URL | 常に | テキスト表示画面の URL |
 | `pdfURL` | URL | 存在する場合のみ | PDF 表示画面の URL |
 
@@ -81,30 +81,30 @@ txt ページ（`https://kokkai.ndl.go.jp/txt/<issueID>/<speechOrder>`）は SPA
 発言単位の情報を表す。`meeting` / `speech` の両エンドポイントで返されるが、`speech` ではフラット構造、`meeting` では `meetingRecord` 配下にネストされる。
 
 | フィールド | 型 | `meeting_list` | `meeting` | `speech` | 意味 |
-|---|---|---|---|---|---|
-| `speechID` | 文字列 | ✓ | ✓ | ✓ | 発言一意 ID（`issueID_<speechOrder 3 桁>`）|
-| `issueID` | 文字列 | – | – | ✓ | 親会議録 ID（`speech` ではフラット化のため speechRecord 直下に出現）|
-| `imageKind` | 文字列 | – | – | ✓ | 区分（`speech` でのみ speechRecord 直下に出現）|
+| --- | --- | --- | --- | --- | --- |
+| `speechID` | 文字列 | ✓ | ✓ | ✓ | 発言一意 ID（`issueID_<speechOrder 3 桁>`） |
+| `issueID` | 文字列 | – | – | ✓ | 親会議録 ID（`speech` ではフラット化のため speechRecord 直下に出現） |
+| `imageKind` | 文字列 | – | – | ✓ | 区分（`speech` でのみ speechRecord 直下に出現） |
 | `searchObject` | 整数 | – | – | ✓ | `searchRange` のヒット位置。発言冒頭ヒットなら 0、本文ヒットなら該当 `speechOrder` |
-| `session` | 整数 | – | – | ✓ | 国会回次（`speech` のフラット展開）|
-| `nameOfHouse` | 文字列 | – | – | ✓ | 院名（`speech` のフラット展開）|
-| `nameOfMeeting` | 文字列 | – | – | ✓ | 会議名（`speech` のフラット展開）|
-| `issue` | 文字列 | – | – | ✓ | 号数（`speech` のフラット展開）|
-| `date` | 文字列 | – | – | ✓ | 開催日（`speech` のフラット展開）|
-| `closing` | `true`/`null` | – | – | ✓ | 閉会中フラグ（`speech` のフラット展開）|
-| `speechOrder` | 整数 | ✓ | ✓ | ✓ | 会議内の発言順（0 始まり。0 番は **会議録情報ヘッダ**）|
-| `speaker` | 文字列 | ✓ | ✓ | ✓ | 発言者名（speechOrder=0 では `会議録情報`）|
+| `session` | 整数 | – | – | ✓ | 国会回次（`speech` のフラット展開） |
+| `nameOfHouse` | 文字列 | – | – | ✓ | 院名（`speech` のフラット展開） |
+| `nameOfMeeting` | 文字列 | – | – | ✓ | 会議名（`speech` のフラット展開） |
+| `issue` | 文字列 | – | – | ✓ | 号数（`speech` のフラット展開） |
+| `date` | 文字列 | – | – | ✓ | 開催日（`speech` のフラット展開） |
+| `closing` | `true`/`null` | – | – | ✓ | 閉会中フラグ（`speech` のフラット展開） |
+| `speechOrder` | 整数 | ✓ | ✓ | ✓ | 会議内の発言順（0 始まり。0 番は **会議録情報ヘッダ**） |
+| `speaker` | 文字列 | ✓ | ✓ | ✓ | 発言者名（speechOrder=0 では `会議録情報`） |
 | `speakerYomi` | 文字列 / `null` | – | ✓ | ✓ | 発言者よみがな |
 | `speakerGroup` | 文字列 / `null` | – | ✓ | ✓ | 所属会派の正式名称 |
 | `speakerPosition` | 文字列 / `null` | – | ✓ | ✓ | 肩書き |
-| `speakerRole` | 文字列 / `null` | – | ✓ | ✓ | 役割（`証人` / `参考人` / `公述人`、通常は `null`）|
+| `speakerRole` | 文字列 / `null` | – | ✓ | ✓ | 役割（`証人` / `参考人` / `公述人`、通常は `null`） |
 | `speech` | 文字列 | – | ✓ | ✓ | 発言本文。改行は **CRLF (`\r\n`)** |
 | `startPage` | 整数 | – | ✓ | ✓ | 掲載開始ページ番号 |
-| `createTime` | 文字列 `YYYY-MM-DD HH:mm:ss` | – | ✓ | – | レコード登録日時（`meeting` のみ）|
-| `updateTime` | 文字列 `YYYY-MM-DD HH:mm:ss` | – | ✓ | – | レコード更新日時（`meeting` のみ）|
+| `createTime` | 文字列 `YYYY-MM-DD HH:mm:ss` | – | ✓ | – | レコード登録日時（`meeting` のみ） |
+| `updateTime` | 文字列 `YYYY-MM-DD HH:mm:ss` | – | ✓ | – | レコード更新日時（`meeting` のみ） |
 | `speechURL` | URL | ✓ | ✓ | ✓ | 発言テキスト表示画面の URL |
 | `meetingURL` | URL | – | – | ✓ | 会議のテキスト表示画面 URL |
-| `pdfURL` | URL / 欠落 | – | – | ✓ | 会議の PDF 表示画面 URL（該当ページ付き）|
+| `pdfURL` | URL / 欠落 | – | – | ✓ | 会議の PDF 表示画面 URL（該当ページ付き） |
 
 **重要な構造差:**
 
@@ -280,10 +280,10 @@ GET /api/speech?speaker=石破茂&from=2024-10-04&until=2024-10-04&maximumRecord
 `speech` フィールドの本文は会議録のオリジナル整形に近い形で返却される。
 
 | 要素 | 内容 |
-|---|---|
+| --- | --- |
 | 改行コード | **CRLF (`\r\n`)** が使われる（LF のみではない） |
 | 段落先頭の字下げ | 全角スペース `　`（U+3000）が 1〜2 字 |
-| 発言の冒頭 | `○` 記号 + 発言者の肩書きまたは氏名 + 全角スペース（例: `○議長（額賀福志郎君）` の直後に `　` が続く）|
+| 発言の冒頭 | `○` 記号 + 発言者の肩書きまたは氏名 + 全角スペース（例: `○議長（額賀福志郎君）` の直後に `　` が続く） |
 | 議事日程の区切り | 罫線記号 `―――――` や `…………` の連続 |
 | 全角・半角混在 | 数値は漢数字（`第百二代`）と算用数字（`2`）が混在 |
 | HTML エンティティ | JSON では生の Unicode 文字、XML では `&lt;` `&gt;` `&amp;` 等のエスケープ |
@@ -291,7 +291,7 @@ GET /api/speech?speaker=石破茂&from=2024-10-04&until=2024-10-04&maximumRecord
 集計・テキストマイニングの前処理時は以下に注意:
 
 - 改行を `\n` に正規化したい場合は `\r\n` → `\n` 置換
-- 発言冒頭の `○` + 肩書き + 全角スペースのパターンは正規表現 `^○[^　]+　` で除去可能（末尾は全角空白 U+3000）
+- 発言冒頭の `○` + 肩書き + 全角スペースのパターンは正規表現 `^○[^　]+` で除去可能（末尾は全角空白 U+3000）
 - 字下げの `　` を削除する場合は意味のある段落構造が崩れないか確認
 
 ---
