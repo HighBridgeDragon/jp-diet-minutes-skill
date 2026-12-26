@@ -238,6 +238,7 @@ bash scripts/fetch-meeting.sh <issueID>
 - `nameOfHouse` / `nameOfMeeting` 等の二次フィルタ（wrapper の引数に含めていない）
 - ページネーション（`startRecord` + `nextRecordPosition` の連続呼び出し）
 - `any` と `speaker` の同時指定（議員本人の自己言及など、両者の積集合を意図的に活用する用途。詳細は [recipes/speaker-vs-any-disambiguation.md](references/recipes/speaker-vs-any-disambiguation.md) パターン 3）
+- `speechID` 直接指定による特定発言の直前・直後 1 件だけの軽量取得（会議全文を取得せず確認する用途。`issueID` + `startRecord` 指定時は `speechOrder=0` ヘッダにより 1 ずれる点に注意。詳細は [recipes/qa-pair-extraction.md の該当節](references/recipes/qa-pair-extraction.md#隣接-1-発言だけの軽量取得会議全文不要)）
 
 例: 第 213 回国会の予算委員会のみを抽出する場合（`sessionFrom`/`sessionTo` 必要、wrapper 非対応）
 
