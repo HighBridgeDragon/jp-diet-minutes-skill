@@ -150,6 +150,20 @@ bash scripts/fetch-meeting.sh 121405254X00220241004
 - `od` / `tr` / `grep`（URL エンコード用、POSIX 系で標準搭載）
 - インターネット接続
 
+### Windows（PowerShell 5.1 + Git Bash）から呼び出す場合
+
+wrapper script 自体は改変せず、bash 単体のまま呼び出せる。Windows の PowerShell 5.1 環境から実行する場合は以下の 3 点に注意する（PowerShell 7+ や WSL 側の `bash` で同種の現象が起きるかは未検証）。
+
+1. **`bash.exe` は Git for Windows 側を明示指定する**: `Get-Command bash` が Git Bash ではなく `WindowsApps\bash.exe`（WSL 側）を先に見つける場合がある。`C:\Program Files\Git\bin\bash.exe` を直接指定する
+2. **日本語クエリや `jq` フィルタは UTF-8 の `.sh` ファイル経由で実行する**: PowerShell 5.1 から `bash.exe -c "..."` に日本語キーワードやダブルクォートを含む `jq` フィルタをインライン渡しすると、引数分割・クォート崩れ・文字化けで `jq: error: syntax error` 等になりやすい。UTF-8（LF）の `.sh` ファイルに書き出して実行する
+3. **JSON 保存は bash 側リダイレクト、コンソール表示は UTF-8 を指定する**: PowerShell 5.1 の `>` リダイレクトは UTF-16LE になりやすいため、JSON ファイルへの保存は `.sh` 内の bash 側 `>` で行う。標準出力の日本語を PowerShell で読む場合は、実行前に `[Console]::OutputEncoding = [System.Text.Encoding]::UTF8` を設定する
+
+```powershell
+# 例: query.sh（UTF-8 / LF）に wrapper 呼び出しと bash 側リダイレクトを記述して実行
+[Console]::OutputEncoding = [System.Text.Encoding]::UTF8
+& 'C:\Program Files\Git\bin\bash.exe' path/to/query.sh
+```
+
 ## レート制限
 
 NDL は「機械的アクセス時は数秒間隔」を要求している。連続呼び出し時は 2〜3 秒以上の間隔を空けること。並列実行は禁止。
